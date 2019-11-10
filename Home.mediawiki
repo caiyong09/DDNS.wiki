@@ -1,0 +1,32 @@
+
+使用RAM用户管理多个域名，并指定单个用户只拥有这个域名解析的管理权限（本操作都在阿里云控制台操作）
+然后-->自定义策略(修改单个域名的权限)
+单个域名权限代码
+
+{
+    "Version": "1",
+    "Statement": [
+        {
+            "Action": "*",
+            "Resource": "acs:alidns:*:*:domain/oningte.com",
+            "Effect": "Allow"
+        },
+        {
+            "Action": "*",
+            "Resource": "acs:alidns:*:*:instance/alidns-cn-o400uxz3701",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "alidns:DescribeSiteMonitorIspInfos",
+                "alidns:DescribeSiteMonitorIspCityInfos",
+                "alidns:DescribeSupportLines",
+                "alidns:DescribeDomains",
+                "alidns:DescribeDomainNs",
+                "alidns:DescribeDomainGroups"
+            ],
+            "Resource": "acs:alidns:*:*:*",
+            "Effect": "Allow"
+        }
+    ]
+}
